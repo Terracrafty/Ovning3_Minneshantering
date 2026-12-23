@@ -160,7 +160,16 @@ internal class Program
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
-
+        products.Add("KAFFE", new Product("KAFFE", "Kaffe", 15.00m, 50));
+        products.Add("MJÖLK", new Product("MJÖLK", "Mjölk", 12.00m, 25));
+        products.Add("ÄGG", new Product("ÄGG", "Ägg", 14.50m, 20));
+        products.Add("MJÖL", new Product("MJÖL", "Mjöl", 14.00m, 80));
+        products.Add("KÖTTFÄRS", new Product("KÖTTFÄRS", "Köttfärs", 39.90m, 15));
+        products.Add("POTATIS", new Product("POTATIS", "Potatis", 9.20m, 200));
+        products.Add("LÖK", new Product("LÖK", "Lök", 7.80m, 100));
+        products.Add("LINGONSYLT", new Product("LINGONSYLT", "Lingonsylt", 24.90m, 40));
+        products.Add("ÄPPLEN", new Product("ÄPPLEN", "Äpplen", 13.00m, 30));
+        products.Add("PÄRON", new Product("PÄRON", "Päron", 14.90m, 20));
     }
 
     static void PrintProducts()
@@ -174,6 +183,7 @@ internal class Program
         // Lagervärde för en produkt:
         // product.Price * product.Stock
 
+        
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
