@@ -196,9 +196,6 @@ internal class Program
 
     static void FindProduct()
     {
-        Console.Write("Ange produktkod: ");
-        
-
         // TODO:
         // Hämta produktens code
         // Gör koden till stora bokstäver med .ToUpper()
@@ -206,11 +203,19 @@ internal class Program
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
 
-        Console.WriteLine("TODO: Implementera FindProduct.");
+        string input = InputHelpers.ReadString("Ange produktkod: ").ToUpper();
+        if (products.TryGetValue(input, out Product? product))
+        {
+            Console.WriteLine(product.ToString());
+        }
+        else
+        {
+            Console.WriteLine("Produkt ej hittad");
+        }
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: dict[key] kraschar om nyckeln inte finns");
     }
 
     static void AddProduct()
