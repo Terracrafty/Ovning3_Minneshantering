@@ -182,12 +182,16 @@ internal class Program
         // Räkna även ut totalt lagervärde.
         // Lagervärde för en produkt:
         // product.Price * product.Stock
-
         
+        foreach (Product product in products.Values)
+        {
+            Console.WriteLine(product.ToString() + "Lagervärde: " + (product.Price * product.Stock).ToString());
+        }
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Dictionary fungerar bra i detta fallet då vi vill komma åt ett specifikt värde i en samling som inte nödvändigtvis har en specifik ordning. \n" +
+            "DVS vi kan hitta produkter via sitt namn istället att behöva hålla koll på någon sorts numerisk index");
     }
 
     static void FindProduct()
