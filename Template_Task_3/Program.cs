@@ -449,16 +449,41 @@ internal class Program
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        if (customerQueue.Count < 0)
+        {
+            string code = InputHelpers.ReadString("Ange produktkod: ");
+            if (products.TryGetValue(code, out Product? product))
+            {
+                if (product.Stock > 0)
+                {
+                    Customer customer = customerQueue.Peek();
+                    saleHistory.Push(new Sale(code, product.Name, product.Price, customer.Name));
+                    product.Stock--;
+                    logMessages.Add($"Kund {customer.Name} har köpt {product.Name.ToLower()} för {product.Price} kr");
+                    // tar inte bort kund från kön för troligtvis vill vi tillåta att man köper flera saker i taget utan att behöva ställa sig i kö igen
+                }
+                else
+                {
+                    Console.WriteLine("Produkt finns ej i lager!");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Produkt ej hittad");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Kundkön är tom!");
+        }
 
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: för att vi vill kunna hantera den senaste försäljningen (se nedan)");
     }
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
 
         // TODO:
         // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
@@ -468,19 +493,42 @@ internal class Program
         // Öka produktens Stock med 1.
         // Logga vad som ångrades i logMessages.
 
+        if (saleHistory.Count > 0)
+        {
+            Sale sale = saleHistory.Pop();
+            products[sale.ProductCode].Stock++;
+            logMessages.Add($"Kund {sale.CustomerName} har ångrat försäljning av {sale.ProductName.ToLower()} för {sale.Price} kr");
+        }
+        else
+        {
+            Console.WriteLine("Försäljningshistoriken är tom!");
+        }
+
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Last In First Out");
     }
 
     static void ReverseTextLab()
     {
         Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
 
+        string input = InputHelpers.ReadString("Skriv valfri text: ");
+        string output = "";
+        for (int i = input.Length - 1; i >= 0; i--)
+        {
+            output += input[i];
+        }
+
+        Console.WriteLine(output);
         // TODO:
         // Läs in en text från användaren.
         // Skriv ut texten bakofram använd en lämplig collektion.
+
+        // hade kunnat göra detta igenom at iterera igenom inputsträngen och läsa in varje tecken i en stack
+        // och sen iterera igenom den stacken och läsa in varje tecken i en ny sträng
+        // vilket ger dem automatiskt i motsatt ordning
+        // men detta känns rimligare
     }
 
     #endregion
