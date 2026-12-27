@@ -220,8 +220,7 @@ internal class Program
 
     static void AddProduct()
     {
-        Console.WriteLine("TODO: Implementera AddProduct.");
-      
+
         // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
@@ -233,14 +232,29 @@ internal class Program
         // Lägg till produkten i products-dictionaryn.
         // Lägg till ett loggmeddelande i logMessages.
 
+        string code = InputHelpers.ReadString("Ange ny produktkod: ").ToUpper();
+
+        if (products.ContainsKey(code))
+        {
+            Console.WriteLine("Produktkod existerar redan");
+        }
+        else
+        {
+            string name = InputHelpers.ReadString("Ange produktens namn: ");
+            decimal price = InputHelpers.ReadDecimal("Ange kostnad: ");
+            int stock = InputHelpers.ReadInt("Ange lagersaldo: ");
+            products.Add(code, new Product(code, name, price, stock));
+            logMessages.Add($"Produkt skapad med kod {code}");
+        }
+
         // Fråga:
         // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+
+        Console.WriteLine("Svar: nyckeln är en string och värdet är en Product-object");
     }
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
         // TODO:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
@@ -250,6 +264,25 @@ internal class Program
         // 
         // Logga ändringen.
 
+        string code = InputHelpers.ReadString("Ange produktkod: ").ToUpper();
+        if (products.TryGetValue(code, out Product? product))
+        {
+            int stock = InputHelpers.ReadInt("Ange nytt lagersaldo: ");
+            if (stock > 0) 
+            { 
+                int oldstock = product.Stock;
+                product.Stock = stock;
+                logMessages.Add($"Saldo för produkt {code} ändrat till {stock} (var {oldstock}");
+            }
+            else
+            {
+                Console.WriteLine("Lagersaldo måste vara positivt!");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Produkt ej hittad");
+        }
     }
 
     static decimal GetPriceBad(string code)
@@ -287,9 +320,20 @@ internal class Program
         // Jämför sedan de två metoderna — vad händer om du behöver lägga till
         // en femte produkt? Vilken metod är enklare att utöka?
 
+        Dictionary<string, decimal> prices = new Dictionary<string, decimal>();
+        prices.Add("KAF", 15);
+        prices.Add("TE", 12);
+        prices.Add("BUL", 18);
+        prices.Add("MCK", 35);
+
+        if (prices.TryGetValue(code, out decimal price))
+        {
+            return price;
+        }
+
         // Fråga:
         // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: lättare att utöka. tror dict-lösningen har bättre prestanda också om det skulle bli väldigt många alternativ");
 
         return -1;
     }
