@@ -5,7 +5,7 @@ public class Product
     public string Code { get; set; }
     public string Name { get; set; }
     public decimal Price { get; set; }
-    public int Stock { get; set; }
+    public int Stock { get; set => field = Math.Max(value, 0); }
 
     public Product(string code, string name, decimal price, int stock)
     {
