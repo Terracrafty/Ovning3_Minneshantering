@@ -348,8 +348,6 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
@@ -357,15 +355,20 @@ internal class Program
         // Skriv ut att kunden lagts till och vilken plats i kön de har.
         // Lägg till ett loggmeddelande i logMessages.
 
+        string input = InputHelpers.ReadString("Ange namn: ");
+        customerQueue.Enqueue(new Customer(input));
+
+        string msg = $"Kund {input} har lagts till i kön på plats {customerQueue.Count}";
+        logMessages.Add(msg);
+        Console.WriteLine(msg);
+
         // Fråga:
         // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: First In First Out");
     }
 
     static void ServeNextCustomer()
-    {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
+    { 
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -373,9 +376,21 @@ internal class Program
         // Skriv ut vilken kund som blev betjänad.
         // Lägg till ett loggmeddelande i logMessages.
 
+        if (customerQueue.Count > 0)
+        {
+            Customer customer = customerQueue.Dequeue();
+            string msg = $"Kund betjänad: {customer.Name}";
+            logMessages.Add(msg);
+            Console.WriteLine(msg);
+        }
+        else
+        {
+            Console.WriteLine("Kundkön är tom!");
+        }
+
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: en stack beter sig på exakt motsatta sättet som en kö borde (nyaste elementet ut istället för det äldsta)");
     }
 
     static void PrintCustomerQueue()
@@ -394,7 +409,19 @@ internal class Program
         //
         // Tips: foreach fungerar på Queue utan att ta bort elementen.
 
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+        if (customerQueue.Count > 0)
+        {
+            int i = 1;
+            foreach (Customer customer in customerQueue)
+            {
+                Console.WriteLine($"{i}. {customer.Name} ({customer.AddedAt})");
+                i++;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Kundkön är tom!");
+        }
     }
 
     #endregion
