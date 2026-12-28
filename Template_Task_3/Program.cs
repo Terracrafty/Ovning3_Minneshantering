@@ -547,11 +547,21 @@ internal class Program
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-        Console.WriteLine("TODO: Implementera PrintLog.");
+        if (logMessages.Count > 0) 
+        {
+            foreach (string message in logMessages)
+            {
+                Console.WriteLine(message);
+            }
+        }
+        else
+        {
+            Console.WriteLine("Inga loggmedelanden finns");
+        }
 
         // Fråga:
         // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: vi vill kunna lagra godtyckligt många element som inte tas bort efter att de hanteras");
     }
 
     static void ListLab()
@@ -584,21 +594,30 @@ internal class Program
         // Lägg till minst 4 egna varor med en loop.
         // Skriv ut hela listan.
 
+        for (int i = 0; i < 3; i++)
+        {
+            shoppingList.Add($"foo{i}");
+        }
+        foreach (string s in shoppingList)
+        {
+            Console.WriteLine(s);
+        }
+
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: antal element i collectionen");
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: antal element collectionen kan innehålla utan att allokera mer minne");
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: seemingly it likes to allocate in increments of 4");
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: nej (thats what TrimExcess() is for)");
     }
 
     static void PrintListInfo(List<string> list, string message)
