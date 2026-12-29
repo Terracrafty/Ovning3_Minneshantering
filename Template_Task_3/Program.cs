@@ -6,6 +6,19 @@ namespace Template_Task_3;
 
 internal class Program
 {
+    // Svar på frågor:
+    //
+    // Fråga 1: the stack is a LIFO data structure that handles the execution of function calls and all value type variables initialized within method/function bodies.
+    // because data can only be accessed from the top of the stack and is always cleared after use the stack is always clear of unused data.
+    // The heap is a binary tree data structure that stores all reference type variables and their members.
+    // because data in the heap can be accessed in any order it is possible for unreferenced data to be left behind thus necessitating garbage collection.
+    //
+    // Fråga 2: value types contain a value directly and are stored either on the stack or on the heap depending on where they are initialized.
+    // reference type variables do not contain any data directly, instead containing a reference to an object stored on the heap.
+    //
+    // Fråga 3: in the first example because int is a value type y = x will set y to the value of x, and thus changing y will not affect x.
+    // in the second example MyInt is a reference type, so setting y = x will set y to the reference of x, leaving the original MyInt instance stored in y unreferenced, and both variables pointing to the same object.
+    // because both variables reference the same object in memory, changing one will also change the other.
     // Dictionary: snabb uppslagning av produkter via produktkod (key = kod, value = produkt)
     static Dictionary<string, Product> products = new Dictionary<string, Product>();
 
@@ -684,7 +697,6 @@ internal class Program
         Console.WriteLine("Skriv en mening:");
         string text = ReadLine;
 
-        //ToDo: Skriv koden för CountWords
         Dictionary<string, int> wordCounts = CountWords(text);
 
         Console.WriteLine("Resultat:");
@@ -696,7 +708,7 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra när vi ska räkna ord?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: gör det lätt att lagra godtyckligt antal ord tillsammans med ett tillhörande värde dvs antalet av det ordet");
     }
 
     static Dictionary<string, int> CountWords(string text)
@@ -714,9 +726,23 @@ internal class Program
         // Om ordet redan finns i wordCounts → öka värdet med 1.
         // Annars → lägg till ordet med värdet 1.
 
+        string[] words = text.Split(new char[] { ' ', '.', ',', '!', '?', ':', ';' }, StringSplitOptions.RemoveEmptyEntries);
+        foreach (string s in words)
+        {
+            string word = s.ToLower();
+            if (wordCounts.ContainsKey(word))
+            {
+                wordCounts[word]++;
+            }
+            else
+            {
+                wordCounts.Add(word, 1);
+            }
+        }
+
         // Fråga:
         // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: ordet är nyckeln och antalet är värdet");
 
         return wordCounts;
     }
@@ -758,6 +784,7 @@ internal class Program
 
     static bool CheckParentheses(string text)
     {
+
         // TODO:
         // Använd en Stack<char> och en Dictionary<char, char>.
         //
@@ -768,11 +795,33 @@ internal class Program
         // Tips Stack:
         // Stacken håller reda på vilka öppnare du sett men ännu inte stängt.
         // Tänk på vad LIFO innebär här — varför är det precis rätt egenskap för det här problemet?
-        //
+
         // Fråga:
         // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: dictionary gör det lättare att hålla koll på vilka parenteser som hör till varandra istället för att skriva om samma if-sats för varje öppnande och stängande parentes");
 
+        Dictionary<char, char> parenthesisPairs = new Dictionary<char, char>
+        {
+            { '(', ')' },
+            { '[', ']' },
+            { '{', '}' }
+        };
+        Stack<char> openedParentheses = new Stack<char>();
+
+        foreach (char c in text)
+        {
+            if (parenthesisPairs.ContainsKey(c))
+            {
+                openedParentheses.Push(c);
+            }
+            else if (parenthesisPairs.ContainsValue(c))
+            {
+                if (openedParentheses.Count == 0) { return false; }
+                if (parenthesisPairs[openedParentheses.Pop()] != c) { return false; }
+            }
+        }
+
+        if (openedParentheses.Count == 0) { return true; }
         return false;
     }
 
@@ -827,31 +876,31 @@ internal class Program
 
         // Fråga 1:
         // Varför ändras inte number1 när number2 ändras?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: int passes by value");
 
         // Fråga 2:
         // Varför ändras inte score1.Points när score2.Points ändras?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: structs also pass by value");
 
         // Fråga 3:
         // Varför ändras product1.Stock när product2.Stock ändras?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: classes pass by reference. both product1 and product2 contain a reference to the same class instance so updating one updates the other");
 
         // Fråga 4:
         // Är Product en value type eller reference type?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: product is a class so it is a reference type");
 
         // Fråga 5:
         // Vad ligger på heapen i Product-exemplet?
-        Console.WriteLine("Svar 5: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 5: a single Product instance and all of its members");
 
         // Fråga 6:
         // Vad innebär det att två variabler kan peka på samma objekt?
-        Console.WriteLine("Svar 6: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 6: see question 3");
 
         // Fråga 7:
         // Vad är skillnaden mellan stacken i minnet och Stack<T> som datastruktur?
-        Console.WriteLine("Svar 7: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 7: no idea");
     }
 
     #endregion
